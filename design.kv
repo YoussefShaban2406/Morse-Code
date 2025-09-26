@@ -1,0 +1,72 @@
+#:import Clipboard kivy.core.clipboard.Clipboard
+
+MDCarousel:
+	MDBoxLayout:
+		orientation: "vertical"
+		padding: 20
+		spacing: 20
+
+		MDTextField:
+			id : data
+			hint_text: "Type Here"
+			icon_right: 'eye-off'
+			icon_right_color_focus: 1, 0, 0, 1
+			hint_text_size: 30
+			hint_text_color_normal: 1, 0, 0, 0.5
+			mode: "rectangle"
+			font_size: 60
+			line_spacing: 30
+			multiline: True
+			text_size: self.size
+			max_height: "150dp"
+			size_hint: 0.97,None
+			halign: "left"
+			pos_hint:{"center_x": 0.5}
+			size: root.width,root.height
+
+		MDGridLayout:
+			cols: 1
+			padding: 5
+			spacing: 5
+			size_hint: 1, None
+			size: root.width,self.height
+
+			MDRoundFlatButton:
+				text: "Decrypt"
+				on_press: app.From_morse()
+				size_hint: 1, None
+				font_size: 30
+				text_size: self.size
+
+			MDRoundFlatButton:
+				text: "Encrypt"
+				on_press: app.To_morse()
+				size_hint: 1, None
+				font_size: 30
+				text_size: self.size
+
+			MDRoundFlatButton:
+				text: "Clear"
+				on_press: app.clear()
+				font_size: 30
+				size_hint: 1, None
+				text_size: self.size
+			MDRoundFlatButton:
+				text: "Copy Text"
+				on_press: Clipboard.copy(show.text)
+				font_size: 30
+				size_hint: 1, None
+				text_size: self.size
+		MDLabel:
+			id: show
+			text: ""
+			halign: "center"
+			text_color_normal: 1,1,1,0
+			font_size: 60
+			size_hint: 1,1
+			text_size: self.size
+			
+	MDBoxLayout:
+		orientation: "vertical"
+		Image:
+			source: "morsecode.jpg"
